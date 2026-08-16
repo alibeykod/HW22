@@ -6,122 +6,96 @@ import java.util.List;
 
 @Entity
 public class Book {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @Column(nullable = false)
-    private String title;
+    private final String title;
 
     @Column(nullable = false)
-    private Integer publicationYear;
+    private final Integer publicationYear;
 
     @Column(nullable = false)
-    private Double price;
+    private final Double price;
 
     @Enumerated(EnumType.STRING)
-    private StockStatus stockStatus;
+    private final StockStatus stockStatus;
 
     @Embedded
-    private PublisherAddress publisherAddress;
+    private final PublisherAddress publisherAddress;
 
     @ManyToMany
     @JoinTable(name = "author_book")
-    private List<Author> authors;
+    private final List<Author> authors;
 
     @ManyToOne
     @JoinColumn(name = "category_id")
-    private Category category;
+    private final Category category;
 
-    public Book(String title, Integer publicationYear, Double price, StockStatus stockStatus, PublisherAddress publisherAddress, List<Author> authors, Category category) {
-        this.title = title;
-        this.publicationYear = publicationYear;
-        this.price = price;
-        this.stockStatus = stockStatus;
-        this.publisherAddress = publisherAddress;
-        this.authors = authors;
-        this.category = category;
+    private Book(BookBuilder builder) {
+        this.id = null;
+        this.title = builder.title;
+        this.publicationYear = builder.publicationYear;
+        this.price = builder.price;
+        this.stockStatus = builder.stockStatus;
+        this.publisherAddress = builder.publisherAddress;
+        this.authors = builder.authors;
+        this.category = builder.category;
     }
 
-    public Book(String title, Integer publicationYear, Double price, StockStatus stockStatus, PublisherAddress publisherAddress) {
-        this.title = title;
-        this.publicationYear = publicationYear;
-        this.price = price;
-        this.stockStatus = stockStatus;
-        this.publisherAddress = publisherAddress;
+    protected Book() {
+        this.title = null;
+        this.publicationYear = null;
+        this.price = null;
+        this.stockStatus = null;
+        this.publisherAddress = null;
+        this.authors = null;
+        this.category = null;
     }
 
-    public Book() {
+    public static class BookBuilder {
+        private final String title;
+        private final Integer publicationYear;
+        private final Double price;
+        private final StockStatus stockStatus;
+        private final PublisherAddress publisherAddress;
+        private final List<Author> authors;
+        private final Category category;
+
+        public BookBuilder(String title, Integer publicationYear, Double price,
+                           StockStatus stockStatus, PublisherAddress publisherAddress , List<Author> authors ,Category category ) {
+            this.title = title;
+            this.publicationYear = publicationYear;
+            this.price = price;
+            this.stockStatus = stockStatus;
+            this.publisherAddress = publisherAddress;
+            this.authors = authors;
+            this.category = category;
+        }
+
+
+        public Book build() {
+            return new Book(this);
+        }
     }
 
-    public void addAuthor(Author author){
+    // ---------- متدهای موجود ----------
+    public void addAuthor(Author author) {
         authors.add(author);
         author.setBooks(List.of(this));
     }
 
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public String getTitle() {
-        return title;
-    }
-
-    public void setTitle(String title) {
-        this.title = title;
-    }
-
-    public Integer getPublicationYear() {
-        return publicationYear;
-    }
-
-    public void setPublicationYear(Integer publicationYear) {
-        this.publicationYear = publicationYear;
-    }
-
-    public Double getPrice() {
-        return price;
-    }
-
-    public void setPrice(Double price) {
-        this.price = price;
-    }
-
-    public StockStatus getStockStatus() {
-        return stockStatus;
-    }
-
-    public void setStockStatus(StockStatus stockStatus) {
-        this.stockStatus = stockStatus;
-    }
-
-    public PublisherAddress getPublisherAddress() {
-        return publisherAddress;
-    }
-
-    public void setPublisherAddress(PublisherAddress publisherAddress) {
-        this.publisherAddress = publisherAddress;
-    }
-
-    public List<Author> getAuthors() {
-        return authors;
-    }
-
-    public void setAuthors(List<Author> authors) {
-        this.authors = authors;
-    }
-
-    public Category getCategory() {
-        return category;
-    }
-
-    public void setCategory(Category category) {
-        this.category = category;
-    }
+    // getter ها و toString همینطور باقی میمونن
+    public Long getId() { return id; }
+    public String getTitle() { return title; }
+    public Integer getPublicationYear() { return publicationYear; }
+    public Double getPrice() { return price; }
+    public StockStatus getStockStatus() { return stockStatus; }
+    public PublisherAddress getPublisherAddress() { return publisherAddress; }
+    public List<Author> getAuthors() { return authors; }
+    public Category getCategory() { return category; }
 
     @Override
     public String toString() {

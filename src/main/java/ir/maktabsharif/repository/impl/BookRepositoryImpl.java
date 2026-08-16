@@ -21,13 +21,13 @@ public class BookRepositoryImpl implements BookRepository {
         return HibernateConnection.inTxReturn(entityManager -> {
             Book foundBoob = entityManager.find(Book.class , book.getId());
 
-            foundBoob.setTitle(book.getTitle());
-            foundBoob.setPrice(book.getPrice());
-            foundBoob.setAuthors(book.getAuthors());
-            foundBoob.setStockStatus(book.getStockStatus());
-            foundBoob.setCategory(book.getCategory());
-            foundBoob.setPublicationYear(book.getPublicationYear());
-            foundBoob.setPublisherAddress(book.getPublisherAddress());
+            foundBoob.setTitle(foundBoob.getTitle());
+            foundBoob.setPrice(foundBoob.getPrice());
+            foundBoob.setAuthors(foundBoob.getAuthors());
+            foundBoob.setStockStatus(foundBoob.getStockStatus());
+            foundBoob.setCategory(foundBoob.getCategory());
+            foundBoob.setPublicationYear(foundBoob.getPublicationYear());
+            foundBoob.setPublisherAddress(foundBoob.getPublisherAddress());
             return foundBoob;
         });
     }

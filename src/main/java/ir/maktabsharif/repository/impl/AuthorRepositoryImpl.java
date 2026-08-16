@@ -21,10 +21,10 @@ public class AuthorRepositoryImpl implements AuthorRepository {
         return HibernateConnection.inTxReturn(entityManager -> {
             Author oldAuthor = entityManager.find(Author.class , author.getId());
 
-            oldAuthor.setName(author.getName());
-            oldAuthor.setBirthDate(author.getBirthDate());
-            oldAuthor.setProfile(author.getProfile());
-            oldAuthor.setBooks(author.getBooks());
+            oldAuthor.setName(oldAuthor.getName());
+            oldAuthor.setBirthDate(oldAuthor.getBirthDate());
+            oldAuthor.setProfile(oldAuthor.getProfile());
+            oldAuthor.setBooks(oldAuthor.getBooks());
 
             return oldAuthor;
         });

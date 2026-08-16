@@ -31,7 +31,7 @@ public class HibernateConnection {
             return result;
         }catch (RuntimeException e){
             tx.rollback();
-            throw new RuntimeException(e.getMessage());
+            throw e;
         }finally {
             em.close();
         }

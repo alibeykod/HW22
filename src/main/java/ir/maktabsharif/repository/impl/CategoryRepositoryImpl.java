@@ -21,8 +21,8 @@ public class CategoryRepositoryImpl implements CategoryRepository {
         return HibernateConnection.inTxReturn(entityManager -> {
             Category foundCategory = entityManager.find(Category.class , category.getId());
 
-            foundCategory.setName(category.getName());
-            foundCategory.setBooks(category.getBooks());
+            foundCategory.setName(foundCategory.getName());
+            foundCategory.setBooks(foundCategory.getBooks());
 
             return foundCategory;
         });
