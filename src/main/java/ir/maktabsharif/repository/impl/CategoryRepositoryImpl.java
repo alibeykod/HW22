@@ -37,10 +37,12 @@ public class CategoryRepositoryImpl implements CategoryRepository {
     @Override
     public void delete(Long id) {
         EntityManager em = HibernateConnection.getEm();
+        em.remove(id);
     }
 
     @Override
     public List<Category> findAll() {
-        return List.of();
+        EntityManager em = HibernateConnection.getEm();
+        return em.createQuery("from Category " , Category.class).getResultList();
     }
 }
