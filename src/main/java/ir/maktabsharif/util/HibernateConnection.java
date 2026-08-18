@@ -5,7 +5,7 @@ import jakarta.persistence.EntityTransaction;
 import jakarta.persistence.Persistence;
 import java.util.function.Function;
 
-public class HibernateConnection {
+public final class HibernateConnection {
     private final static String PERSISTENCE_UNIT = "postgres-pu";
     private static EntityManagerFactory emf;
 

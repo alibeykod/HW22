@@ -15,8 +15,8 @@ public class Author {
     @Column(nullable = false)
     private Date birthDate;
 
-    @OneToOne
-    @JoinColumn(name = "profile_id")
+    @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "profile_id" )
     private AuthorProfile profile;
 
     @ManyToMany(mappedBy = "authors")
@@ -43,6 +43,9 @@ public class Author {
         book.setAuthors(List.of(this));
     }
 
+    private void setBook(List<Book> authors){
+        this.books = books;
+    }
     public Long getId() {
         return id;
     }

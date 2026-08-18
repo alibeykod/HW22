@@ -12,7 +12,7 @@ public class Category {
     private Long id;
     @Column(nullable = false)
     private String name;
-    @OneToMany(mappedBy = "category")
+    @OneToMany(mappedBy = "category" , cascade = CascadeType.PERSIST , fetch = FetchType.LAZY)
     private List<Book> books;
 
     public Category(Long id, String name, List<Book> books) {

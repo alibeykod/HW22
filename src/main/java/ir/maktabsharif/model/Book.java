@@ -28,7 +28,7 @@ public class Book {
 
     @ManyToMany
     @JoinTable(name = "author_book")
-    private final List<Author> authors;
+    private List<Author> authors;
 
     @ManyToOne
     @JoinColumn(name = "category_id")
@@ -45,6 +45,7 @@ public class Book {
         this.category = builder.category;
     }
 
+
     protected Book() {
         this.title = null;
         this.publicationYear = null;
@@ -56,38 +57,53 @@ public class Book {
     }
 
     public static class BookBuilder {
-        private final String title;
-        private final Integer publicationYear;
-        private final Double price;
-        private final StockStatus stockStatus;
-        private final PublisherAddress publisherAddress;
-        private final List<Author> authors;
-        private final Category category;
+        private  String title;
+        private  Integer publicationYear;
+        private  Double price;
+        private  StockStatus stockStatus;
+        private  PublisherAddress publisherAddress;
+        private  List<Author> authors;
+        private  Category category;
 
-        public BookBuilder(String title, Integer publicationYear, Double price,
-                           StockStatus stockStatus, PublisherAddress publisherAddress , List<Author> authors ,Category category ) {
+        public BookBuilder title(String title){
             this.title = title;
-            this.publicationYear = publicationYear;
-            this.price = price;
-            this.stockStatus = stockStatus;
-            this.publisherAddress = publisherAddress;
-            this.authors = authors;
-            this.category = category;
+            return this;
         }
-
+        public BookBuilder publicationYear(Integer publicationYear){
+            this.publicationYear = publicationYear;
+            return this;
+        }
+        public BookBuilder price(Double price){
+            this.price = price;
+            return this;
+        }
+        public BookBuilder stockStatus(StockStatus stockStatus){
+            this.stockStatus = stockStatus;
+            return this;
+        }
+        public BookBuilder publisherAddress(PublisherAddress publisherAddress){
+            this.publisherAddress  = publisherAddress;
+            return this;
+        }
+        public BookBuilder category(Category category){
+            this.category = category;
+            return this;
+        }
 
         public Book build() {
             return new Book(this);
         }
     }
 
-    // ---------- متدهای موجود ----------
     public void addAuthor(Author author) {
         authors.add(author);
         author.setBooks(List.of(this));
     }
+    public void setAuthors(List<Author> authors){
+        this.authors = authors;
+    }
 
-    // getter ها و toString همینطور باقی میمونن
+
     public Long getId() { return id; }
     public String getTitle() { return title; }
     public Integer getPublicationYear() { return publicationYear; }
